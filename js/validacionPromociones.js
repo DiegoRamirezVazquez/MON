@@ -1,41 +1,48 @@
-$(document).ready(function() {
+$(document).ready(function(){
+    $("#promocionesForm").on("submit", function(e){
+        let valido = true;
 
-  $('.formulario form').on('submit', function(e) {
-    let nombre = $('input[name="nombreUsuario"]').val().trim();
-    let email = $('input[name="email"]').val().trim();
-    let producto = $('#producto').val();
-    let materiales = $('input[name="material"]:checked').length;
-    let notificaciones = $('input[name="notificaciones"]:checked').length;
+        // Limpiar errores previos
+        $("#error-nombre, #error-email, #error-producto, #error-material, #error-notificaciones").text("");
 
-    if (nombre === '') {
-      alert('Por favor ingresa tu nombre.');
-      $('input[name="nombreUsuario"]').focus();
-      e.preventDefault();
-      return false;
-    }
-    if (email === '' || !email.match(/^[^@]+@[^@]+\.[a-zA-Z]{2,}$/)) {
-      alert('Por favor ingresa un correo electrónico válido.');
-      $('input[name="email"]').focus();
-      e.preventDefault();
-      return false;
-    }
-    if (producto === 'Seleccion') {
-      alert('Por favor selecciona un producto.');
-      $('#producto').focus();
-      e.preventDefault();
-      return false;
-    }
-    if (materiales === 0) {
-      alert('Selecciona al menos un material preferido.');
-      $('input[name="material"]').focus();
-      e.preventDefault();
-      return false;
-    }
-    if (notificaciones === 0) {
-      alert('Permite recibir notificaciones.');
-      $('input[name="notificaciones"]').focus();
-      e.preventDefault();
-      return false;
-    }
-  });
+        // Validación de campos
+        const nombre = $("#nombreUsuario").val().trim();
+        const email = $("#email").val().trim();
+        const producto = $("#producto").val();
+        const materiales = $("input[name='material']:checked").length;
+        const notificacion = $("input[name='notificaciones']:checked").length;
+
+        if(nombre === "") {
+            $("#error-nombre").text("El nombre es obligatorio.");
+            valido = false;
+        }
+
+        if(email === "") {
+            $("#error-email").text("El email es obligatorio.");
+            valido = false;
+        } else {
+            const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if(!regexEmail.test(email)) {
+                $("#error-email").text("Email no válido.");
+                valido = false;
+            }
+        }
+
+        if(producto === "Seleccion") {
+            $("#error-producto").text("Seleccione un producto.");
+            valido = false;
+        }
+
+        if(materiales === 0) {
+            $("#error-material").text("Seleccione al menos un material.");
+            valido = false;
+        }
+
+        if(notificacion === 0) {
+            $("#error-notificaciones").text("Debe seleccionar una opción.");
+            valido = false;
+        }
+
+        if(!valido) e.preventDefault(); // Evitar envío si hay errores
+    });
 });

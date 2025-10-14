@@ -151,44 +151,32 @@ body {
 
 /*---------------------------------------------------------------------------*/
 
-.titulos{
+/* TITULOS */
+.titulos {
   text-align: center;
   font-size: xx-large;
   font-family: 'Times New Roman', Times, serif;
   color: #000000;
 }
 
+/* GRID RESPONSIVE */
 .tabla-collares {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 20px;
   width: 85%;
   max-width: 1200px;
-  margin: 0 auto;     
-  text-align: center; 
+  margin: 0 auto;
   justify-content: center;
-}
-
-.img_collares {
-  width: 200px;
-  height: 200px;
-  object-fit: cover;
-  border-radius: 10px;
-}
-
-.tabla-collares figcaption {
   text-align: center;
-  color: #fff;        
-  margin-top: 10px;
-  font-size: 1rem;
 }
 
+/* FIGURE */
 .tabla-collares figure {
-  position: relative; 
+  position: relative;
   background-color: #000;
   border-radius: 10px;
   padding: 10px;
-  display: inline-block;
   box-shadow: 0 4px 12px rgba(0,0,0,0.3);
   transition: transform 0.2s ease;
 }
@@ -197,17 +185,33 @@ body {
   transform: scale(1.03);
 }
 
-/* Botón de + (abajo a la derecha) */
+/* IMAGEN */
+.img_collares {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* CAPTION */
+.tabla-collares figcaption {
+  text-align: center;
+  color: #fff;
+  margin-top: 10px;
+  font-size: 1rem;
+}
+
+/* BOTON + (abajo derecha) */
 .overlay-icon {
   position: absolute;
-  bottom: 75px;   
-  right: 15px;     
-  width: 45px;    
+  bottom: 93px;
+  right: 15px;
+  width: 45px;
   height: 45px;
   font-size: 24px;
   border-radius: 50%;
   border: none;
-  cursor: pointer; 
+  cursor: pointer;
   background-color: #f19d1f;
   color: white;
   display: flex;
@@ -222,38 +226,87 @@ body {
   background: #d4af37;
 }
 
-/* Botón corazón (arriba a la izquierda) */
+/* BOTON CORAZON (arriba izquierda) */
 .overlay-corazon {
   position: absolute;
-  top: 15px;          
-  left: 15px;             
+  top: 15px;
+  left: 15px;
   width: 45px;
   height: 45px;
-  border: none;          
-  background: rgba(255, 255, 255, 0.9); 
-  border-radius: 50%;    
+  border: none;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
   cursor: pointer;
   padding: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.2); 
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
   transition: transform 0.2s ease, background 0.3s ease;
 }
 
 .overlay-corazon img {
-  width: 60%;   
+  width: 60%;
   height: auto;
 }
 
 .overlay-corazon:hover {
-  transform: scale(1.15);  
-  background: #d4af37;    
+  transform: scale(1.15);
+  background: #d4af37;
 }
 
-section, table, hr, h2 {
-  scroll-margin-top: 80px; 
+/* SCROLL MARGIN PARA ANCLAS */
+section, hr, h2 {
+  scroll-margin-top: 80px;
 }
+
+/* MEDIA QUERIES PARA AJUSTES FINOS */
+@media screen and (max-width: 1024px) {
+  .img_collares {
+    height: 180px;
+  }
+
+  .tabla-collares figure {
+  position: relative;
+  background-color: #000;
+  border-radius: 10px;
+  padding: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  transition: transform 0.2s ease;
+}
+}
+
+@media screen and (max-width: 768px) {
+  .img_collares {
+    height: 160px;
+  }
+  .tabla-collares figure {
+  position: relative;
+  background-color: #000;
+  border-radius: 10px;
+  padding: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  transition: transform 0.2s ease;
+  width: 150px;
+}
+}
+
+@media screen and (max-width: 480px) {
+  .img_collares {
+    height: 140px;
+  }
+
+  .tabla-collares figure {
+  position: relative;
+  background-color: #000;
+  border-radius: 10px;
+  padding: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  transition: transform 0.2s ease;
+  width: 50px;
+}
+}
+
 
 /* --------------------------------------------------- FOOTER ---------------------------------------------------*/
 .footer {

@@ -15,6 +15,28 @@
 </head>
 <body class="landingpage">
 
+<?php
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+
+    if(isset($_POST['nombreUsuario']) && isset($_POST['email']) && isset($_POST['producto'])){
+        $materiales = isset($_POST['material']) ? $_POST['material'] : [];
+        $notificaciones = isset($_POST['notificaciones']) ? "Sí" : "No";
+
+        $datos['promociones'] = [
+            'nombreUsuario' => htmlspecialchars($_POST['nombreUsuario']),
+            'email' => htmlspecialchars($_POST['email']),
+            'producto' => htmlspecialchars($_POST['producto']),
+            'materiales' => $materiales,
+            'notificaciones' => $notificaciones
+        ];
+    }
+
+    $json = json_encode($datos);
+
+    echo "<script>console.log('Datos del formulario: ', $json);</script>";
+}
+?>
+
 <!-- BARRA DE NAVEGACIÓN -->
 <nav id="titulo" class="navbar navbar-dark bg-dark py-3 sticky-top shadow-sm">
   <div class="d-flex align-items-center me-3">
@@ -28,7 +50,7 @@
 
 
   <div class="d-flex align-items-center ms-auto gap-3 iconos">
-      <a href="landingpage.html">
+      <a href="landingpage.php">
         <img src="https://cdn-icons-png.flaticon.com/512/845/845022.png" alt="Home" class="icono">
       </a>
       <a href="catalogo.html#collares">
@@ -82,7 +104,7 @@
   <div class="banner">
     <div class="banner-text">
       <h2>50% DE DESCUENTO EN LA COMPRA DE ANILLOS</h2>
-      <button onclick="window.location.href='registro.html'">COMPRAR AHORA</button>
+      <button onclick="window.location.href='registro.php'">COMPRAR AHORA</button>
     </div>
     <br>
     <div class="banner-imgs">
@@ -190,31 +212,46 @@
     <div class="tabla-contenido">
       <h2>PROMOCIONES</h2>
       <div class="formulario">
-        <form id="promocionesForm" method="POST" novalidate>
-            <label>NOMBRE:</label>
-            <input type="text" name="nombreUsuario"><br>
-            <label>EMAIL:</label>
-            <input type="email" name="email"><br>
-            <label>¿QUE DESEA COMPRAR?</label><br>
-            <select id="producto" name="producto" required>
-            <option value="Seleccion">Seleccione</option>
-            <option value="anillo">Anillo</option>
-            <option value="pulsera">Pulsera</option>
-            <option value="collar">Collar</option>
-            </select><br>
-            <label>Material preferido:</label>
-    
-            <div class="opciones">
-            <label><input type="checkbox" name="material" value="oro"> ORO</label>
-            <label><input type="checkbox" name="material" value="plata"> PLATA</label>
-            <label><input type="checkbox" name="material" value="otros"> OTROS MATERIALES</label>
-            <label><input type="radio" name="notificaciones" required> RECIBIR NOTIFICACIONES</label><br>
+        <form id="promocionesForm" method="POST" action="" novalidate>
+            <div class="mb-3">
+                <label>NOMBRE:</label>
+                <input type="text" name="nombreUsuario" id="nombreUsuario" class="form-control">
+                <br>
+                <small class="text-danger d-block" id="error-nombre"></small>
             </div>
 
-<button>Enviar</button>
+            <div class="mb-3">
+                <label>EMAIL:</label>
+                <input type="email" name="email" id="email" class="form-control">
+                <br>
+                <small class="text-danger d-block" id="error-email"></small>
+            </div>
 
+            <div class="mb-3">
+                <label>¿QUE DESEA COMPRAR?</label><br>
+                <select id="producto" name="producto" class="form-select">
+                    <option value="Seleccion">Seleccione</option>
+                    <option value="anillo">Anillo</option>
+                    <option value="pulsera">Pulsera</option>
+                    <option value="collar">Collar</option>
+                </select>
+                <br>
+                <small class="text-danger d-block" id="error-producto"></small>
+            </div>
 
+            <div class="mb-3">
+                <label>Material preferido:</label>
+                <div class="opciones">
+                    <label><input type="checkbox" name="material" value="oro"> ORO</label>
+                    <label><input type="checkbox" name="material" value="plata"> PLATA</label>
+                    <label><input type="checkbox" name="material" value="otros"> OTROS MATERIALES</label>
+                    <label><input type="radio" name="notificaciones" id="notificaciones"> RECIBIR NOTIFICACIONES</label>
+                    <small class="text-danger d-block" id="error-material"></small>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Enviar</button>
         </form>
+ 
       </div>
     </div>
   </div>
@@ -223,19 +260,19 @@
   <!-- BENEFICIOS -->
   <h2 class="titulos_bene">NUESTROS BENEFICIOS</h2>
     <div class="beneficios">
-        <div>
+        <div class="card">
         <i class="fa-solid fa-trophy"></i>
         <h4>GARANTÍA DE SATISFACCIÓN</h4>
         </div>
-        <div>
+        <div class="card">
         <i class="fa-solid fa-lock"></i>
         <h4>COMPRA SEGURA</h4>
         </div>
-        <div>
+        <div class="card">
         <i class="fa-solid fa-truck"></i>
         <h4>ENVÍO GRATIS</h4>
         </div>
-        <div>
+        <div class="card">
         <i class="fa-solid fa-arrows-rotate"></i>
         <h4>CAMBIOS Y DEVOLUCIONES</h4>
         </div>
@@ -261,8 +298,8 @@
       <div>
         <h4>ACERCA DE MONJO</h4>
         <a href="nosotros.html">Nosotros</a><br>
-        <a href="terminosCondiciones.html">Términos y condiciones</a><br>
-        <a href="politicas">Políticas de privacidad</a><br>
+        <a href="nosotros.html#terminos">Terminos y Condiciones</a><br>
+        <a href="nosotros.html#politicas">Políticas de privacidad</a><br>
       </div>
       <div>
         <h4>AYUDA</h4>

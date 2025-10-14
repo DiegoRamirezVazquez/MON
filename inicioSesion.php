@@ -13,21 +13,42 @@
     <meta name="author" content="MONJO JOYERIA">
 </head>
 <body>
+
+<?php
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+
+    $datos = [];
+    if(isset($_POST['email']) && isset($_POST['password'])){
+        $datos['login'] = [
+            'email' => htmlspecialchars($_POST['email']),
+            'password' => htmlspecialchars($_POST['password'])
+        ];
+    }
+
+    $json = json_encode($datos);
+
+    // Imprimir en la consola del navegador
+    echo "<script>console.log('Datos del formulario: ', $json);</script>";
+}
+?>
+
     <div class="login-container">
       <h3>MONJO JOYERIA</h3>
     <h2>Iniciar Sesión</h2>
-    <form id="loginForm" method="POST" novalidate>
+    <form id="loginForm" method="POST" action="">
       <label for="email">Correo electrónico</label>
       <input type="email" id="email" name="email" required>
+      <small class="text-danger d-block" id="error-email"></small>
 
       <label for="password">Contraseña</label>
       <input type="password" id="password" name="password" required>
+      <small class="text-danger d-block" id="error-password"></small>
 
       <button type="submit">Entrar</button>
     </form>
 
     <div class="link">
-      ¿No tienes cuenta? <a href="registro.html">Regístrate</a>
+      ¿No tienes cuenta? <a href="registro.php">Regístrate</a>
     </div>
   </div>
 

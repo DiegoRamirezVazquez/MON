@@ -12,27 +12,51 @@
     <meta name="author" content="MONJO JOYERIA">
 </head>
 <body>
+
+<?php
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $datos = [];
+    if(isset($_POST['nombre']) && isset($_POST['apellido']) && isset($_POST['email']) && isset($_POST['password'])){
+        $datos['registro'] = [
+            'nombre' => htmlspecialchars($_POST['nombre']),
+            'apellido' => htmlspecialchars($_POST['apellido']),
+            'email' => htmlspecialchars($_POST['email']),
+            'password' => htmlspecialchars($_POST['password'])
+        ];
+    }
+    $json = json_encode($datos);
+
+    // Imprimir en la consola del navegador
+    echo "<script>console.log('Datos del formulario: ', $json);</script>";
+  }
+?>
+
  <div class="form-container">
     <h3>MONJO JOYERIA</h3>
     <h2>Registro</h2>
-    <form id="registroForm" method="POST" novalidate>
+    <form id="registroForm" method="POST" action="" novalidate>
       <label for="nombre">Nombre</label>
       <input type="text" id="nombre" name="nombre" required>
+      <small class="text-danger d-block" id="error-nombre"></small>
 
       <label for="apellido">Apellido</label>
       <input type="text" id="apellido" name="apellido" required>
+      <small class="text-danger d-block" id="error-apellido"></small>
 
       <label for="email">Correo electrónico</label>
       <input type="email" id="email" name="email" required>
+      <small class="text-danger d-block" id="error-email"></small>
 
       <label for="password">Contraseña</label>
       <input type="password" id="password" name="password" required>
+      <small class="text-danger d-block" id="error-password"></small>
+
 
       <button type="submit">Registrarse</button>
     </form>
 
     <div class="link">
-      ¿Ya tienes cuenta? <a href="inicioSesion.html">Inicia sesión</a>
+      ¿Ya tienes cuenta? <a href="inicioSesion.php">Inicia sesión</a>
     </div>
   </div>
 

@@ -77,3 +77,8 @@ body {
     .login-container .link a:hover {
       text-decoration: underline;
     }
+      .text-danger {
+  color: red;
+  font-size: 12px;
+  margin-bottom: 10px;
+}

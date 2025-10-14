@@ -207,6 +207,67 @@ hr {
 .titulo-seccion hr {
   flex: 1;
 }
+/* ======== TABLETS ======== */
+@media (max-width: 1024px) {
+  .banner-imgs img {
+    width: 25%;  
+    height: auto;
+  }
+
+  .banner-text h2 {
+    font-size: 2rem; 
+  }
+
+  .banner-text button {
+    font-size: 0.9rem;
+    padding: 8px 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .banner {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 15px; 
+  }
+
+  .banner-text {
+    margin-left: 0;  
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+  }
+
+  .banner-text h2 {
+    font-size: 1.8rem;
+    width: 90%;
+    margin-bottom: 10px;
+  }
+
+  .banner-text button {
+    font-size: 0.85rem;
+    padding: 6px 12px;
+  }
+
+  .banner-imgs {
+    margin-left: 0;   
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 5%;
+    flex-wrap: wrap; 
+  }
+
+  .banner-imgs img {
+    width: 30%;    
+    height: auto;
+    margin-top: 5px;
+  }
+}
+
+
 
 /* --------------------------------------------------- PRODUCTOS --------------------------------------------------*/
 .productos {
@@ -216,24 +277,75 @@ hr {
   gap: 5%;
   margin-bottom: 5%;
 }
+
 .productos img {
   width: 150px;
   height: 150px;
   object-fit: cover;
   border: 0.3vw groove black;
 }
- 
+
 figcaption {
-  text-align: center;         
-  font-size: 14px;           
-  font-weight: 500;          
-  color: #333;                
-  line-height: 1.4;           
-  margin-top: 10px;           
-  padding: 5px 10px;          
-  background-color: #f8f8f8;  
-  border-radius: 8px;         
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  line-height: 1.4;
+  margin-top: 10px;
+  padding: 5px 10px;
+  background-color: #ffffff;
+  border-radius: 8px;
 }
+
+/* ======== TABLETS ======== */
+@media (max-width: 1024px) {
+  .productos {
+    gap: 3%;
+  }
+
+  .productos img {
+    width: 135px;
+    height: 135px;
+  }
+
+  figcaption {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 768px) {
+  .productos {
+    display: flex;
+    flex-wrap: wrap;           
+    justify-content: center;   
+    gap: 10px;                 
+    padding: 0 10px;
+  }
+
+  .productos img {
+    width: 45%;                
+    max-width: 150px;         
+    height: auto;             
+  }
+
+  figcaption {
+    font-size: 12.5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .productos img {
+    width: 90%;                
+    max-width: none;
+    margin: 0 auto;          
+  }
+}
+
+
+
+
+
+
 
 /* ----------------------------------------------- TABLA Y FORMULARIO --------------------------------------------*/
 
@@ -364,7 +476,81 @@ figcaption {
   margin-top: 5px;
 }
 
+@media (max-width: 1024px) {
+  .tabla {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+    padding: 0 20px;
+  }
 
+  .tabla .tabla-contenido {
+    flex: 1 1 45%;
+    max-width: 460px;
+    min-width: 320px;
+    margin: 0 auto;
+  }
+
+  .tabla h2 {
+    font-size: 1.3rem;
+  }
+
+  .formulario input,
+  .formulario select,
+  .formulario button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .tabla {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 0 15px;
+  }
+
+  .tabla .tabla-contenido {
+    width: 90%;
+    max-width: 80%;
+    margin: 0;
+  }
+
+  .tabla table {
+    font-size: 0.9rem;
+  }
+
+  .tabla th, .tabla td {
+    padding: 8px 5px;
+    font-size: 0.9rem;
+  }
+
+  .formulario label {
+    font-size: 1rem;
+  }
+
+  .formulario input,
+  .formulario select,
+  .formulario button {
+    width: 100%;
+    padding: 10px;
+    font-size: 1rem;
+  }
+
+  .opciones {
+    gap: 5px;
+  }
+}
+
+.text-danger {
+    color: red;
+    font-size: 0.9rem; /* opcional, tamaño más pequeño */
+    display: block;    /* hace que esté debajo del input */
+    
+}
 
 /* ------------------------------------------------- BENEFICIOS -------------------------------------------------*/
 .beneficios {
@@ -377,33 +563,83 @@ figcaption {
   gap: 5px;
 }
 
-.beneficios div{
-  flex: 1;
-  min-width: 200px;          
-  max-width: 220px;          
+
+.beneficios > div {
+  flex: 1 1 220px;           
+  min-width: 180px;           
+  max-width: 260px;           
   padding: 15px;
-  background-color: #2C2C2C;  
-  color: white;
+  background-color: #2C2C2C;
+  color: #ffffff;
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-  transition: transform 0.1s ease, background-color 0.5s ease;
-  display: flex;             
+  transition: transform 0.15s ease, background-color 0.25s ease;
+  display: flex;
   flex-direction: column;
   justify-content: center;
+  align-items: center;       
+  text-align: center;
+  box-sizing: border-box;
 }
 
-.beneficios div:hover {
-  transform: translateY(-5px);
+.beneficios > div:hover {
+  transform: translateY(-6px);
 }
 
 .beneficios i {
-  font-size: 340%;
+  font-size: clamp(2.2rem, 6vw, 3.6rem); 
+  line-height: 1;
+  margin-bottom: 10px;
 }
 
-.titulos_bene{
-    align-content: center;
-    padding: 0% 4%;
+
+.beneficios > div h4 {
+  margin: 6px 0 0;
+  font-size: clamp(0.95rem, 2.2vw, 1.05rem);
+  letter-spacing: 0.02em;
 }
+
+
+.titulos_bene {
+  text-align: center;
+  padding: 0 4%;
+  margin-bottom: 6px;
+  box-sizing: border-box;
+}
+
+
+
+@media (max-width: 1024px) {
+  .beneficios > div {
+    flex: 1 1 46%;   
+    max-width: 46%;
+    min-width: 240px;
+  }
+}
+
+/* Móviles: 1 columna */
+@media (max-width: 768px) {
+  .beneficios {
+    gap: 12px;
+    padding: 8px;
+  }
+
+  .beneficios > div {
+    flex: 1 1 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 14px;
+  }
+
+  .beneficios i {
+    font-size: clamp(1.8rem, 8vw, 2.8rem);
+  }
+
+  .beneficios > div h4 {
+    font-size: 1rem;
+  }
+}
+
 
 /* --------------------------------------------------- FOOTER ---------------------------------------------------*/
 .footer {
@@ -441,9 +677,8 @@ figcaption {
   color: #fff8da;
 }
 
-/*---------------------------------RESPONSIVE------------------------------*/
+/*---------------------------------RESPONSIVE FOOTER------------------------------*/
 
-/* Tablets (pantallas medianas, menos de 1024px) */
 @media (max-width: 1024px) {
   .barra-navegacion {
     padding: 10px 20px;

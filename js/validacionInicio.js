@@ -1,19 +1,35 @@
 $(document).ready(function() {
-  $('form').on('submit', function(e) {
-    let email = $('#email').val().trim();
-    let password = $('#password').val().trim();
+  $("#loginForm").on("submit", function(event) {
+    let valido = true;
 
-    if (email === '' || !email.match(/^[^@]+@[^@]+\.[a-zA-Z]{2,}$/)) {
-      alert('Por favor ingresa un correo electrónico válido.');
-      $('#email').focus();
-      e.preventDefault();
-      return false;
+    // Limpiar errores anteriores
+    $(".text-danger").remove();
+    $("#loginForm input").removeClass("input-error");
+
+    const email = $("#email").val().trim();
+    const password = $("#password").val().trim();
+
+    // Validación correo
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if(email === "") {
+      $("#email").after('<span class="text-danger">El correo es obligatorio.</span>');
+      $("#email").addClass("input-error");
+      valido = false;
+    } else if(!emailPattern.test(email)) {
+      $("#email").after('<span class="text-danger">Formato de correo inválido.</span>');
+      $("#email").addClass("input-error");
+      valido = false;
     }
-    if (password.length < 6) {
-      alert('La contraseña debe tener al menos 6 caracteres.');
-      $('#password').focus();
-      e.preventDefault();
-      return false;
+
+    // Validación contraseña
+    if(password === "") {
+      $("#password").after('<span class="text-danger">La contraseña es obligatoria.</span>');
+      $("#password").addClass("input-error");
+      valido = false;
+    }
+
+    if(!valido) {
+      event.preventDefault(); // Evita envío si hay errores
     }
   });
 });

@@ -259,9 +259,9 @@ body {
 }
 
 /* Colores según acción */
-.btn-icon.share  { background-color: #2196F3; }  /* azul */
-.btn-icon.edit   { background-color: #FFC107; }  /* amarillo */
-.btn-icon.delete { background-color: #F44336; }  /* rojo   */
+.btn-icon.share  { width: 80px; background-color: #2196F3; }  /* azul */
+.btn-icon.edit   { width: 80px; background-color: #FFC107; }  /* amarillo */
+.btn-icon.delete { width: 80px; background-color: #F44336; }  /* rojo   */
 
 .btn-icon:hover {
   opacity: 0.8;               /* efecto hover */
